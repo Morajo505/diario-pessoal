@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="description" content="Um diário pessoal privado, que funciona offline." />
+    <title>Diário Pessoal</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <a class="brand" href="./" aria-label="Diário Pessoal, início">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span>diário<span class="brand-light"> pessoal</span></span>
+        </a>
+
+        <div class="sidebar-label">BIBLIOTECA</div>
+        <nav class="nav-list">
+          <button class="nav-item is-active" type="button" data-view="all">
+            <span class="nav-icon" aria-hidden="true">◷</span>
+            <span>Todos os registros</span>
+            <span class="nav-count" id="all-count">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="favorites">
+            <span class="nav-icon" aria-hidden="true">☆</span>
+            <span>Favoritos</span>
+            <span class="nav-count" id="favorite-count">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="archive">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            <span>Arquivo</span>
+            <span class="nav-count" id="archive-count">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="privacy-indicator" aria-hidden="true"></span>
+          <span>Seus registros ficam neste dispositivo.</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="date-line" id="today-date"></div>
+          <div class="topbar-actions">
+            <button class="icon-button install-button" id="install-button" type="button" hidden>
+              Instalar app
+            </button>
+            <button class="icon-button" id="export-button" type="button" aria-label="Exportar backup">
+              <span aria-hidden="true">↥</span><span class="button-label">Exportar</span>
+            </button>
+            <button class="icon-button" id="import-button" type="button">
+              <span aria-hidden="true">↧</span><span class="button-label">Importar</span>
+            </button>
+            <input id="import-file" type="file" accept="application/json,.json" hidden />
+          </div>
+        </header>
+
+        <section class="welcome" aria-labelledby="greeting">
+          <div>
+            <p class="eyebrow" id="greeting">BOM DIA</p>
+            <h1>Um espaço só seu<span class="accent-dot">.</span></h1>
+            <p class="welcome-copy">Registre o que importa, no seu tempo.</p>
+          </div>
+          <div class="clock-panel" aria-label="Horário atual">
+            <span class="clock-label">AGORA</span>
+            <time id="clock" class="clock">00:00</time>
+          </div>
+        </section>
+
+        <section class="journal" aria-labelledby="section-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" id="section-kicker">SEU ESPAÇO</p>
+              <h2 id="section-title">Seus registros</h2>
+            </div>
+            <button class="primary-button" id="new-entry-button" type="button">
+              <span aria-hidden="true">＋</span> Novo registro
+            </button>
+          </div>
+
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Buscar por título, conteúdo ou tag..." autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+
+          <div class="entries-meta">
+            <span id="results-label">0 registros</span>
+            <span class="local-badge"><span class="privacy-indicator" aria-hidden="true"></span> PRIVADO &amp; LOCAL</span>
+          </div>
+
+          <div class="entry-list" id="entry-list" aria-live="polite"></div>
+          <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <footer class="app-footer">
+          <span>Diário Pessoal <span class="footer-version">V0.1</span></span>
+          <span>Feito para ficar com você.</span>
+        </footer>
+      </main>
+    </div>
+
+    <dialog class="entry-dialog" id="entry-dialog" aria-labelledby="entry-dialog-title">
+      <form id="entry-form" novalidate>
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">SEU DIÁRIO</p>
+            <h2 id="entry-dialog-title">Novo registro</h2>
+          </div>
+          <button class="dialog-close" id="close-dialog" type="button" aria-label="Fechar">×</button>
+        </div>
+        <input id="entry-id" type="hidden" />
+        <label class="field-label" for="entry-title">Título</label>
+        <input class="text-field" id="entry-title" name="title" maxlength="120" placeholder="Dê um título a este momento" required />
+        <label class="field-label" for="entry-content">O que está na sua mente?</label>
+        <textarea class="text-field content-field" id="entry-content" name="content" maxlength="20000" placeholder="Escreva livremente..." required></textarea>
+        <label class="field-label" for="entry-tags">Tags <span>(separadas por vírgula)</span></label>
+        <input class="text-field" id="entry-tags" name="tags" maxlength="300" placeholder="ideias, cotidiano, gratidão" />
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-dialog" type="button">Cancelar</button>
+          <button class="primary-button" type="submit">Salvar registro</button>
+        </div>
+      </form>
+    </dialog>
+
+    <noscript>Ative o JavaScript para usar seu Diário Pessoal.</noscript>
+  </body>
+</html>
